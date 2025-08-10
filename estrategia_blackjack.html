@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Estratégia Básica do 21</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+  }
+  select, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px;
+  }
+  #resultado {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Estratégia Básica do 21</h1>
+<p>Escolha sua mão e a carta do dealer:</p>
+
+<label>Sua mão:</label>
+<select id="mao">
+  <!-- Mãos duras -->
+  <option value="hard8">8</option>
+  <option value="hard9">9</option>
+  <option value="hard10">10</option>
+  <option value="hard11">11</option>
+  <option value="hard12">12</option>
+  <option value="hard13">13</option>
+  <option value="hard14">14</option>
+  <option value="hard15">15</option>
+  <option value="hard16">16</option>
+  <option value="hard17">17</option>
+  <option value="hard18">18</option>
+  <option value="hard19">19</option>
+  <option value="hard20">20</option>
+  <option value="hard21">21</option>
+
+  <!-- Mãos soft -->
+  <option value="softA2">A,2</option>
+  <option value="softA3">A,3</option>
+  <option value="softA4">A,4</option>
+  <option value="softA5">A,5</option>
+  <option value="softA6">A,6</option>
+  <option value="softA7">A,7</option>
+  <option value="softA8">A,8</option>
+  <option value="softA9">A,9</option>
+
+  <!-- Pares -->
+  <option value="pairAA">A,A</option>
+  <option value="pair1010">10,10</option>
+  <option value="pair99">9,9</option>
+  <option value="pair88">8,8</option>
+  <option value="pair77">7,7</option>
+  <option value="pair66">6,6</option>
+  <option value="pair55">5,5</option>
+  <option value="pair44">4,4</option>
+  <option value="pair33">3,3</option>
+  <option value="pair22">2,2</option>
+</select>
+
+<br>
+
+<label>Carta do dealer:</label>
+<select id="dealer">
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+  <option value="10">10</option>
+  <option value="A">Ás</option>
+</select>
+
+<br><br>
+
+<button onclick="mostrarJogada()">Ver Jogada</button>
+
+<div id="resultado"></div>
+
+<script>
+const estrategia = {
+  // Mãos duras
+  hard8: {2:"Pedir",3:"Pedir",4:"Pedir",5:"Pedir",6:"Pedir",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard9: {2:"Pedir",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard10:{2:"Dobrar",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Dobrar",8:"Dobrar",9:"Dobrar",10:"Dobrar",A:"Pedir"},
+  hard11:{2:"Dobrar",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Dobrar",8:"Dobrar",9:"Dobrar",10:"Dobrar",A:"Dobrar"},
+  hard12:{2:"Pedir",3:"Pedir",4:"Parar",5:"Parar",6:"Parar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard13:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard14:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard15:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard16:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  hard17:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  hard18:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  hard19:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  hard20:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  hard21:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+
+  // Mãos soft
+  softA2:{2:"Pedir",3:"Pedir",4:"Pedir",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  softA3:{2:"Pedir",3:"Pedir",4:"Pedir",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  softA4:{2:"Pedir",3:"Pedir",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  softA5:{2:"Pedir",3:"Pedir",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  softA6:{2:"Dobrar",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  softA7:{2:"Parar",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Parar",8:"Parar",9:"Pedir",10:"Pedir",A:"Parar"},
+  softA8:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  softA9:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+
+  // Pares
+  pairAA:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Dividir",7:"Dividir",8:"Dividir",9:"Dividir",10:"Dividir",A:"Dividir"},
+  pair1010:{2:"Parar",3:"Parar",4:"Parar",5:"Parar",6:"Parar",7:"Parar",8:"Parar",9:"Parar",10:"Parar",A:"Parar"},
+  pair99:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Dividir",7:"Parar",8:"Dividir",9:"Dividir",10:"Parar",A:"Parar"},
+  pair88:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Dividir",7:"Dividir",8:"Dividir",9:"Dividir",10:"Dividir",A:"Dividir"},
+  pair77:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Dividir",7:"Dividir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  pair66:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Dividir",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  pair55:{2:"Dobrar",3:"Dobrar",4:"Dobrar",5:"Dobrar",6:"Dobrar",7:"Dobrar",8:"Dobrar",9:"Dobrar",10:"Dobrar",A:"Pedir"},
+  pair44:{2:"Pedir",3:"Pedir",4:"Pedir",5:"Pedir",6:"Pedir",7:"Dividir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  pair33:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Pedir",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+  pair22:{2:"Dividir",3:"Dividir",4:"Dividir",5:"Dividir",6:"Pedir",7:"Pedir",8:"Pedir",9:"Pedir",10:"Pedir",A:"Pedir"},
+};
+
+function mostrarJogada(){
+  const mao = document.getElementById("mao").value;
+  const dealer = document.getElementById("dealer").value;
+  const jogada = estrategia[mao][dealer];
+  document.getElementById("resultado").innerText = "Jogada recomendada: " + jogada;
+}
+</script>
+
+</body>
+</html>
